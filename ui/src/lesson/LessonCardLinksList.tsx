@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import type { LessonCardLink } from "../api/courseTypes";
 import { useCourseCommands } from "../course/useCourseCommands";
-import { formatDurationMs } from "../library/format";
+import { formatTimestampMs } from "../library/format";
 
 export type LessonCardLinksListProps = {
   lessonId: string;
@@ -80,7 +80,7 @@ export function LessonCardLinksList({ lessonId }: LessonCardLinksListProps) {
                   }}
                 >
                   <span className="player-cards__time">
-                    {formatDurationMs(link.timestamp_ms)}
+                    {formatTimestampMs(link.timestamp_ms)}
                   </span>
                   <span className="player-cards__preview">
                     {link.front_preview}

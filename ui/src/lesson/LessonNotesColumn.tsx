@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { LessonNote } from "../api/courseTypes";
 import { useCourseCommands } from "../course/useCourseCommands";
-import { formatDurationMs } from "../library/format";
+import { formatTimestampMs } from "../library/format";
 import { handleLessonNotesArrowKeys } from "../player/playerSidePanelKeyboard";
 import { LessonNoteCardPanel } from "../screens/LessonNoteCardPanel";
 import readerOutline from "../theme/icons/reader-outline.png";
@@ -203,7 +203,7 @@ export function LessonNotesColumn({
                 onChange={(event) => setLinkTimestamp(event.target.checked)}
               />
               Link to current time (
-              {formatDurationMs(playbackContext.currentMs)})
+              {formatTimestampMs(playbackContext.currentMs)})
             </label>
           ) : null}
           <div className="lesson-notes__editor-actions">
@@ -244,11 +244,11 @@ export function LessonNotesColumn({
                   className="lesson-notes__timestamp"
                   onClick={() => playbackContext.onSeek(note.timestamp_ms!)}
                 >
-                  Seek to {formatDurationMs(note.timestamp_ms)}
+                  Seek to {formatTimestampMs(note.timestamp_ms)}
                 </button>
               ) : note.timestamp_ms !== null ? (
                 <span className="lesson-notes__timestamp-static">
-                  {formatDurationMs(note.timestamp_ms)}
+                  {formatTimestampMs(note.timestamp_ms)}
                 </span>
               ) : null}
               <p className="lesson-notes__text">{note.text}</p>

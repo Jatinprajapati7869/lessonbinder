@@ -1,7 +1,7 @@
 import { useRef } from "react";
 
 import type { SubtitleCue } from "../api/courseTypes";
-import { formatDurationMs } from "../library/format";
+import { formatTimestampMs } from "../library/format";
 import { indexOfActiveCue } from "./cueSelection";
 import { handleCueListArrowKeys } from "./playerSidePanelKeyboard";
 
@@ -49,7 +49,7 @@ export function PlayerCueList({
                 onClick={() => onCueClick(cue.start_ms)}
               >
                 <span className="player-cue__time">
-                  {formatDurationMs(cue.start_ms)}
+                  {formatTimestampMs(cue.start_ms)}
                 </span>
                 <span className="player-cue__text">{cue.text}</span>
               </button>

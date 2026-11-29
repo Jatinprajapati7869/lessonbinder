@@ -1,7 +1,7 @@
 import { useRef } from "react";
 
 import type { MediaChapter } from "../api/courseTypes";
-import { formatDurationMs } from "../library/format";
+import { formatTimestampMs } from "../library/format";
 import { handleCueListArrowKeys } from "./playerSidePanelKeyboard";
 
 export type PlayerChapterListProps = {
@@ -35,7 +35,7 @@ export function PlayerChapterList({
               onClick={() => onChapterClick(chapter.start_ms)}
             >
               <span className="player-chapter__time">
-                {formatDurationMs(chapter.start_ms)}
+                {formatTimestampMs(chapter.start_ms)}
               </span>
               <span className="player-chapter__title">{chapter.title}</span>
             </button>

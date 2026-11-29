@@ -16,7 +16,7 @@ import {
   videoEmbedRect,
 } from "../api/mpvCommands";
 import { useCourseCommands } from "../course/useCourseCommands";
-import { formatDurationMs, watchedPercent } from "../library/format";
+import { formatTimestampMs, watchedPercent } from "../library/format";
 import { isDocumentLessonPath } from "../lesson/lessonDocument";
 import { PlayerCueList } from "../player/PlayerCueList";
 import { PlayerChapterList } from "../player/PlayerChapterList";
@@ -1028,7 +1028,7 @@ export function PlayerScreen({
               onMutedChange={handlePlayerMutedChange}
             />
             <span className="player-bar__time">
-              {formatDurationMs(playbackMs)} / {formatDurationMs(durationMs)}
+              {formatTimestampMs(playbackMs)} / {formatTimestampMs(durationMs)}
             </span>
             <div className="player-scrubber">
               <div className="player-scrubber__track" aria-hidden="true">

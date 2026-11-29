@@ -33,6 +33,20 @@ export function formatSourceKind(kind: "folder" | "playlist"): string {
   return kind === "folder" ? "Folder" : "Playlist";
 }
 
+/** Media clock time (playhead, cue, chapter, or note timestamp). */
+export function formatTimestampMs(ms: number): string {
+  const totalSeconds = Math.floor(Math.max(0, ms) / 1000);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  if (hours > 0) {
+    const mm = minutes.toString().padStart(2, "0");
+    const ss = seconds.toString().padStart(2, "0");
+    return `${hours}:${mm}:${ss}`;
+  }
+  return `${minutes}:${seconds.toString().padStart(2, "0")}`;
+}
+
 export function formatDurationMs(ms: number | null): string {
   if (ms === null || ms <= 0) {
     return "—";
