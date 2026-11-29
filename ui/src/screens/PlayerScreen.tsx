@@ -1028,7 +1028,8 @@ export function PlayerScreen({
               onMutedChange={handlePlayerMutedChange}
             />
             <span className="player-bar__time">
-              {formatTimestampMs(playbackMs)} / {formatTimestampMs(durationMs)}
+              {formatTimestampMs(playbackMs)} /{" "}
+              {durationMs > 0 ? formatTimestampMs(durationMs) : "—"}
             </span>
             <div className="player-scrubber">
               <div className="player-scrubber__track" aria-hidden="true">
